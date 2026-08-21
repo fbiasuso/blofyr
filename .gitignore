@@ -1,0 +1,7 @@
+# Ignorar todo por defecto (se queda en local, NO se sube a GitHub)
+*
+!.gitignore
+!src/
+!src/**
+!docs/
+!docs/**
