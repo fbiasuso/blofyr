@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Open Graph image — Blofyr (1200x630, opaque) -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap');
+    .label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      fill: #8b85ff;
+    }
+    .wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 96px;
+      font-weight: 700;
+      fill: #f0f0f8;
+    }
+    .tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 27px;
+      font-weight: 400;
+      fill: #9898b0;
+    }
+    .domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 500;
+      fill: #8b85ff;
+      letter-spacing: 0.08em;
+    }
+  </style>
+
+  <defs>
+    <pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(108,99,255,0.22)" stroke-width="1"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="45"/>
+    </filter>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6c63ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0a0a0f"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Glow orbs -->
+  <ellipse cx="980" cy="110" rx="330" ry="230" fill="rgba(108,99,255,0.28)" filter="url(#blur)"/>
+  <ellipse cx="150" cy="580" rx="280" ry="170" fill="rgba(108,99,255,0.14)" filter="url(#blur)"/>
+
+  <!-- Inner frame -->
+  <rect x="24" y="24" width="1152" height="582" rx="20" fill="none" stroke="rgba(108,99,255,0.25)"/>
+
+  <!-- Brand flame (cropped from fuego_azul_solido_trans.png) -->
+  <image href="flame-cropped.png" x="120" y="105" width="280" height="420"/>
+
+  <!-- Copy -->
+  <text x="470" y="278" class="label">DESARROLLO DE SOFTWARE A MEDIDA</text>
+  <text x="468" y="356" class="wordmark">Blofyr</text>
+  <rect x="472" y="380" width="96" height="6" rx="3" fill="url(#accentGrad)"/>
+  <text x="470" y="432" class="tagline">Transformamos ideas en soluciones digitales.</text>
+
+  <text x="1060" y="588" class="domain" text-anchor="end">blofyr.com.ar</text>
+</svg>

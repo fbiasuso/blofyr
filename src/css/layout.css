@@ -1,0 +1,173 @@
+/**
+ * Blofyr Landing Page — Layout Styles
+ * 
+ * Container, grid, section layouts, and responsive breakpoints.
+ * Import AFTER base.css
+ */
+
+/* ============================================
+ * CONTAINER
+ * ============================================ */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* ============================================
+ * SECTION LAYOUT
+ * ============================================ */
+
+.section {
+  padding-block: var(--space-16);  /* Mobile: 64px */
+}
+
+@media (min-width: var(--bp-md)) {
+  .section {
+    padding-block: var(--space-24);  /* Desktop: 96px */
+  }
+}
+
+/* Section with dark variant */
+.section--alt {
+  background-color: var(--color-bg-surface);
+}
+
+/* Section padding - prevent horizontal overflow */
+section {
+  overflow-x: hidden;
+}
+
+/* ============================================
+ * GRID SYSTEMS
+ * ============================================ */
+
+/* Services grid: 4 → 2 → 1 columns */
+.grid-services {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: var(--bp-sm)) {
+  .grid-services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: var(--bp-lg)) {
+  .grid-services {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Technologies grid: auto-fit minmax */
+.grid-technologies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-6);
+}
+
+/* Footer grid: 4 → 2 → 1 columns */
+.grid-footer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: var(--bp-md)) {
+  .grid-footer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: var(--bp-lg)) {
+  .grid-footer {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================
+ * RESPONSIVE BREAKPOINTS
+ * ============================================ */
+
+/* Small devices (640px+) */
+@media (min-width: var(--bp-sm)) {
+  /* Adjust typography scale if needed */
+}
+
+/* Medium devices / Tablet (768px+) */
+@media (min-width: var(--bp-md)) {
+  /* Most tablet-specific adjustments here */
+}
+
+/* Large devices / Desktop (1024px+) */
+@media (min-width: var(--bp-lg)) {
+  /* Desktop layout adjustments here */
+}
+
+/* Extra large devices (1280px+) */
+@media (min-width: var(--bp-xl)) {
+  /* Large desktop specific here */
+}
+
+/* ============================================
+ * FLEX HELPERS
+ * ============================================ */
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-sm {
+  gap: var(--space-2);
+}
+
+.gap-md {
+  gap: var(--space-4);
+}
+
+.gap-lg {
+  gap: var(--space-6);
+}
+
+/* ============================================
+ * TEXT HELPERS
+ * ============================================ */
+
+.text-center {
+  text-align: center;
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* ============================================
+ * REDUCED MOTION
+ * ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
