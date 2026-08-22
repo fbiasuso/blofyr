@@ -578,6 +578,8 @@
   mask-composite: exclude;
   opacity: 0;
   transition: opacity var(--duration-normal);
+  /* Decorative border-glow only; must not swallow text selection / clicks. */
+  pointer-events: none;
 }
 
 .services__card:hover {
@@ -650,10 +652,6 @@
 .services__featured-content {
   flex: 1 1 55%;
   min-width: 0;
-}
-
-.services__featured-cta {
-  margin-top: var(--space-2);
 }
 
 .services__featured-media {
