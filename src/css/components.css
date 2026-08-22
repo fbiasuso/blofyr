@@ -629,6 +629,66 @@
   line-height: 1.7;
 }
 
+/* ============================================
+ * SERVICES — Featured card (gestión & automatización)
+ * Horizontal layout: content left, branded dashboard right.
+ * ============================================ */
+.services__card--featured {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 80%;
+  margin: var(--space-8) auto 0;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+/* Big lift feels wrong on a wide card; only inner elements react. */
+.services__card--featured:hover {
+  transform: none;
+}
+
+.services__featured-content {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.services__featured-cta {
+  margin-top: var(--space-2);
+}
+
+.services__featured-media {
+  position: relative;
+  flex: 1 1 45%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.services__featured-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Brand gradient wash so the UI mock melts into the card surface. */
+.services__featured-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(18, 18, 26, 0.45) 0%, rgba(108, 99, 255, 0.22) 100%);
+}
+
+@media (max-width: 920px) {
+  .services__card--featured {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-6);
+  }
+}
+
 .services__card-link {
   display: inline-flex;
   align-items: center;
