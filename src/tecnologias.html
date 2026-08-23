@@ -200,34 +200,50 @@
             <svg class="mesh-svg" viewBox="0 0 600 200" preserveAspectRatio="none"
                  xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"
-                         patternTransform="rotate(45)">
-                  <path d="M 40 0 L 0 0 0 40" fill="none"
-                        stroke="rgba(108,99,255,0.3)" stroke-width="1"/>
+                <pattern id="grid-tech" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28 0 L 0 0 0 28" fill="none"
+                        stroke="rgba(108,99,255,0.14)" stroke-width="1"/>
+                  <circle cx="0" cy="0" r="1.2" fill="rgba(139,133,255,0.32)"/>
                 </pattern>
-                <filter id="blur">
+                <filter id="blur-tech">
                   <feGaussianBlur stdDeviation="25"/>
                 </filter>
               </defs>
-              <rect width="100%" height="100%" fill="url(#grid)" />
+              <rect width="100%" height="100%" fill="url(#grid-tech)" />
+              <g stroke="rgba(139,133,255,0.28)" stroke-width="1" fill="none">
+                <path d="M468 38h56v34h44"/>
+                <circle cx="468" cy="72" r="2.5" fill="rgba(139,133,255,0.5)"/>
+                <path d="M52 164h58v-36h48"/>
+                <circle cx="158" cy="128" r="2.5" fill="rgba(139,133,255,0.5)"/>
+                <path d="M330 176h70v-24h56"/>
+              </g>
               <ellipse cx="520" cy="100" rx="200" ry="100"
-                       fill="rgba(91,82,232,0.25)" filter="url(#blur)"/>
+                       fill="rgba(91,82,232,0.25)" filter="url(#blur-tech)"/>
             </svg>
           </div>
           <div class="cta-banner__content">
-            <h2 class="cta-banner__title" id="tech-cta-title">¿No sabés qué stack necesita tu proyecto?</h2>
+            <h2 class="cta-banner__title" id="tech-cta-title">¿Qué stack necesita tu proyecto?</h2>
             <p class="cta-banner__description">
-              Hablemos y definamos juntos la tecnología ideal para tu negocio.
+              Contanos tu idea o qué sistema usás hoy. Te asesoramos sobre cuál es la
+              tecnología más eficiente, segura y económica para tu empresa.
             </p>
           </div>
-          <a href="https://wa.me/5493865430532?text=Hola%2C%20tengo%20un%20proyecto%20en%20mente%20y%20me%20gustar%C3%ADa%20discutirlo%20con%20Uds." class="cta-banner__button btn btn--primary" target="_blank" rel="noopener noreferrer">
-            <span>Hablemos de tu proyecto</span>
+          <a href="https://wa.me/5493865430532?text=Hola%2C%20estuve%20leyendo%20su%20p%C3%A1gina%20de%20tecnolog%C3%ADas.%20Tengo%20una%20idea%20para%20mi%20negocio%20y%20me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20sobre%20qu%C3%A9%20stack%20o%20soluci%C3%B3n%20me%20recomiendan." class="cta-banner__button btn btn--primary cta-banner__button--tech" target="_blank" rel="noopener noreferrer">
+            <span>Solicitar asesoría gratis</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
         </div>
+
+        <p class="stack-cta-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15 14"/>
+          </svg>
+          Respondemos en menos de 24 horas por WhatsApp
+        </p>
       </section>
     </div>
   </main>
