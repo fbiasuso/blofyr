@@ -460,3 +460,180 @@
   display: flex;
   justify-content: center;
 }
+
+/* ============================================
+ * TECNOLOGÍAS — Stacks page
+ * ============================================ */
+.stacks-intro {
+  max-width: 720px;
+  margin: 0 auto var(--space-16);
+  text-align: center;
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.stacks-approach p {
+  max-width: 720px;
+  margin: 0 0 var(--space-4);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.stacks-grid {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 900px) {
+  .stacks-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.stack-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  background: var(--color-bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    transform var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal),
+    box-shadow var(--duration-normal);
+}
+
+.stack-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.35), transparent 55%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--duration-normal);
+  /* Decorative only — must never swallow text selection. */
+  pointer-events: none;
+}
+
+.stack-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(108, 99, 255, 0.35);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stack-card:hover::before { opacity: 1; }
+
+.stack-card__index {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+}
+
+.stack-card__icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(108, 99, 255, 0.1);
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-6);
+  transition: all var(--duration-normal);
+}
+
+.stack-card:hover .stack-card__icon {
+  background: rgba(108, 99, 255, 0.2);
+  border-color: rgba(108, 99, 255, 0.4);
+}
+
+.stack-card__icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.stack-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.stack-card__scope {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent-light);
+  margin-bottom: var(--space-5);
+}
+
+.stack-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-6);
+}
+
+.stack-card__chips li {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(139, 133, 255, 0.25);
+  background: rgba(108, 99, 255, 0.08);
+  color: #b9b5ff;
+}
+
+.stack-card__benefit {
+  margin-top: auto;
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.stack-card__benefit-label {
+  display: block;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.stack-card__benefit p {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+/* Staggered entrance — narrative timing, one orchestrated reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  .stack-card { animation: stack-in 0.5s var(--ease-out) backwards; }
+  .stack-card:nth-child(1) { animation-delay: 0.05s; }
+  .stack-card:nth-child(2) { animation-delay: 0.15s; }
+  .stack-card:nth-child(3) { animation-delay: 0.25s; }
+  .stack-card:nth-child(4) { animation-delay: 0.35s; }
+}
+
+@keyframes stack-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
