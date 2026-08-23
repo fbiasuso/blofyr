@@ -482,6 +482,9 @@
 
 .stacks-grid {
   display: grid;
+  /* Each card hugs its own content: identical inner rhythm on all four,
+     no stretch-gap above the benefit divider on shorter cards. */
+  align-items: start;
   gap: var(--space-6);
   margin-top: var(--space-12);
 }
@@ -578,7 +581,7 @@
   text-transform: uppercase;
   letter-spacing: var(--tracking-label);
   color: var(--color-accent-light);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
 }
 
 .stack-card__chips {
@@ -601,8 +604,7 @@
 }
 
 .stack-card__benefit {
-  margin-top: auto;
-  padding-top: var(--space-5);
+  padding-top: var(--space-4);
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -689,7 +691,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  margin-top: var(--space-5);
+  margin-top: var(--space-10);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
