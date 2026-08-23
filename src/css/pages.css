@@ -482,9 +482,8 @@
 
 .stacks-grid {
   display: grid;
-  /* Each card hugs its own content: identical inner rhythm on all four,
-     no stretch-gap above the benefit divider on shorter cards. */
-  align-items: start;
+  /* Equal heights per row (default stretch): surplus space becomes breathing
+     room at the card foot, keeping the inner chips/divider rhythm identical. */
   gap: var(--space-6);
   margin-top: var(--space-12);
 }
