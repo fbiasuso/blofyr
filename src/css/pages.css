@@ -582,7 +582,7 @@
   text-transform: uppercase;
   letter-spacing: var(--tracking-label);
   color: var(--color-accent-light);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
 }
 
 .stack-card__chips {
