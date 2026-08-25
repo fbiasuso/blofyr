@@ -578,6 +578,8 @@
   mask-composite: exclude;
   opacity: 0;
   transition: opacity var(--duration-normal);
+  /* Decorative border-glow only; must not swallow text selection / clicks. */
+  pointer-events: none;
 }
 
 .services__card:hover {
@@ -627,6 +629,62 @@
   color: var(--color-text-secondary);
   margin-bottom: var(--space-6);
   line-height: 1.7;
+}
+
+/* ============================================
+ * SERVICES — Featured card (gestión & automatización)
+ * Horizontal layout: content left, branded dashboard right.
+ * ============================================ */
+.services__card--featured {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 80%;
+  margin: var(--space-8) auto 0;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+/* Big lift feels wrong on a wide card; only inner elements react. */
+.services__card--featured:hover {
+  transform: none;
+}
+
+.services__featured-content {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.services__featured-media {
+  position: relative;
+  flex: 1 1 45%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.services__featured-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Brand gradient wash so the UI mock melts into the card surface. */
+.services__featured-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(18, 18, 26, 0.45) 0%, rgba(108, 99, 255, 0.22) 100%);
+}
+
+@media (max-width: 920px) {
+  .services__card--featured {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-6);
+  }
 }
 
 .services__card-link {
@@ -922,6 +980,9 @@
 .technologies__marquee {
   overflow: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
   padding-block: var(--space-8);
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
@@ -931,6 +992,10 @@
   display: flex;
   width: max-content;
   animation: marquee 35s linear infinite;
+}
+
+.technologies__track--reverse {
+  animation-name: marquee-reverse;
 }
 
 .technologies__marquee:hover .technologies__track {
@@ -960,6 +1025,12 @@
   height: 56px;
   object-fit: contain;
   flex-shrink: 0;
+  filter: grayscale(1) opacity(0.55);
+  transition: filter var(--duration-normal) var(--ease-out);
+}
+
+.technologies__item:hover img {
+  filter: grayscale(0) opacity(1);
 }
 
 .technologies__item span {
@@ -974,8 +1045,14 @@
   100% { transform: translateX(-50%); }
 }
 
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .technologies__track {
+  .technologies__track,
+  .technologies__track--reverse {
     animation: none;
   }
 }
