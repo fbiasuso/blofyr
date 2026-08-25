@@ -866,6 +866,22 @@
   color: var(--color-text-secondary);
 }
 
+.service-card__tech-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent-light);
+  text-decoration: none;
+  transition: color var(--duration-fast);
+}
+
+.service-card__tech-link:hover {
+  color: var(--color-accent);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .service-card { animation: stack-in 0.5s var(--ease-out) backwards; }
   .service-card:nth-child(1) { animation-delay: 0.05s; }
