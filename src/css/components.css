@@ -980,6 +980,9 @@
 .technologies__marquee {
   overflow: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
   padding-block: var(--space-8);
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
@@ -989,6 +992,10 @@
   display: flex;
   width: max-content;
   animation: marquee 35s linear infinite;
+}
+
+.technologies__track--reverse {
+  animation-name: marquee-reverse;
 }
 
 .technologies__marquee:hover .technologies__track {
@@ -1032,8 +1039,14 @@
   100% { transform: translateX(-50%); }
 }
 
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .technologies__track {
+  .technologies__track,
+  .technologies__track--reverse {
     animation: none;
   }
 }
