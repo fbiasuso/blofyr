@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /assets/
+Disallow: /blog.html
+
+Sitemap: https://blofyr.com.ar/sitemap.xml
