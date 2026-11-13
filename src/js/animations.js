@@ -253,7 +253,8 @@
   return success(deploy);
 };
 
-// Tu idea, nuestro código, resultados reales.`;
+// Tu idea, nuestro código,
+// resultados reales.`;
 
     const typewriter = new Typewriter(codeElement, {
       typingSpeed: 40,
@@ -313,7 +314,8 @@
   return success(deploy);
 };
 
-// Tu idea, nuestro código, resultados reales.`;
+// Tu idea, nuestro código,
+// resultados reales.`;
         // Tokenize and display immediately
         const tokens = [];
         codeSnippet.split('').forEach(char => {

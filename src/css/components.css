@@ -251,6 +251,7 @@
 
 .hero__content {
   order: 1;
+  min-width: 0;
 }
 
 .hero__label {
@@ -272,6 +273,7 @@
 .hero__label-dot {
   width: 6px;
   height: 6px;
+  flex-shrink: 0;
   background-color: var(--color-accent);
   border-radius: 50%;
   animation: pulse 2s ease-in-out infinite;
@@ -284,11 +286,12 @@
 
 .hero__title {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5.5vw, 3.5rem);
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin-bottom: var(--space-8);
+  text-wrap: balance;
 }
 
 .hero__title-line {
@@ -329,8 +332,9 @@
 
 .hero__badges {
   display: flex;
-  align-items: center;
-  gap: var(--space-6);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
 }
 
 .hero__badge {
@@ -359,6 +363,7 @@
 }
 
 .hero__badge-sep {
+  display: none;
   color: rgba(255, 255, 255, 0.15);
   font-size: 18px;
   font-weight: 200;
@@ -369,6 +374,7 @@
   order: 2;
   width: 100%;
   max-width: 500px;
+  min-width: 0;
 }
 
 /* ============================================
@@ -381,7 +387,7 @@
   overflow: hidden;
   box-shadow: 0 0 40px rgba(108, 99, 255, 0.2), 0 0 80px rgba(108, 99, 255, 0.1);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 9px;
 }
 
 .editor__window {
@@ -423,20 +429,20 @@
 .editor__body {
   display: flex;
   flex: 1;
-  padding: var(--space-4);
+  padding: var(--space-3);
   overflow-x: auto;
 }
 
 .editor__lines {
   display: flex;
   flex-direction: column;
-  padding-right: var(--space-4);
-  margin-right: var(--space-4);
+  padding-right: var(--space-2);
+  margin-right: var(--space-2);
   border-right: 1px solid rgba(255, 255, 255, 0.05);
   color: #4a4a5a;
   user-select: none;
   text-align: right;
-  min-width: 36px;
+  min-width: 16px;
   line-height: 1.6;
 }
 
@@ -444,6 +450,7 @@
 
 .editor__code {
   flex: 1;
+  min-width: 0;
   color: #c9d1d9;
   line-height: 1.6;
   white-space: pre;
@@ -466,6 +473,37 @@
 
 @keyframes blink {
   50% { opacity: 0; }
+}
+
+/* Hero: restauración de valores desktop (mobile-first) */
+@media (min-width: 640px) {
+  .hero__title {
+    font-size: clamp(2.5rem, 5.5vw, 3.5rem);
+  }
+
+  .hero__badges {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .hero__badge-sep {
+    display: inline;
+  }
+
+  .editor {
+    font-size: 13px;
+  }
+
+  .editor__body {
+    padding: var(--space-4);
+  }
+
+  .editor__lines {
+    min-width: 36px;
+    padding-right: var(--space-4);
+    margin-right: var(--space-4);
+  }
 }
 
 /* ============================================
