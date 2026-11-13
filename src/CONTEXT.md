@@ -40,7 +40,8 @@ const solution = (idea) => {
 
 
 
-// Tu idea, nuestro código, resultados reales.
+// Tu idea, nuestro código,
+// resultados reales.
 
 ```
 
